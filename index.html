@@ -8,6 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    if (new URLSearchParams(window.location.search).get("look") === "classic") {
+      document.documentElement.classList.add("classic-look");
+    }
+  </script>
   <style>
     :root {
       color-scheme: light;
@@ -191,6 +196,41 @@
     }
     .waffle-description h3 { margin: 0 0 9px; }
     .waffle-description p { margin: 0; color: var(--muted); }
+    .classic-look .product-card {
+      padding-bottom: 12px;
+      border: 1px solid rgba(166, 78, 67, .18);
+      border-radius: 16px;
+      background: rgba(255, 250, 245, .97);
+      box-shadow: 0 10px 26px rgba(48, 37, 33, .14);
+    }
+    .classic-look .waffle-frame {
+      margin: 12px 12px 0;
+      padding: 8px;
+      border: 0;
+      border-radius: 12px;
+      background:
+        linear-gradient(90deg, transparent 94%, rgba(166, 125, 74, .22) 94% 100%),
+        linear-gradient(transparent 94%, rgba(166, 125, 74, .22) 94% 100%),
+        linear-gradient(135deg, #fff4e3, #f3e3c9);
+      background-size: 18px 18px, 18px 18px, auto;
+      box-shadow: none;
+    }
+    .classic-look .product-photo {
+      height: 260px;
+      border: 0;
+      border-radius: 8px;
+    }
+    .classic-look .waffle-description {
+      margin: 0 20px;
+      padding: 15px 4px 8px;
+      border: 0;
+      border-top: 1px solid rgba(166, 125, 74, .28);
+      border-radius: 0;
+      background: transparent;
+      text-align: left;
+      box-shadow: none;
+    }
+    .classic-look .waffle-description h3 { color: #713e34; font-size: 1.75rem; }
     .note {
       padding: 18px 20px;
       border-left: 4px solid var(--rose);
