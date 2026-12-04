@@ -151,28 +151,60 @@
     .card h3 { margin: 0 0 9px; font-size: 1.55rem; }
     .card p { margin: 0; color: var(--muted); }
     .card .icon { display: block; margin-bottom: 12px; font-size: 1.45rem; }
-    .product-card { overflow: hidden; padding: 0 0 22px; }
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: visible;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
     .cupcake-frame {
       position: relative;
-      margin: 14px 14px 0;
-      padding: 12px 12px 17px;
+      z-index: 1;
+      width: 94%;
+      padding: 12px 12px 0;
       border: 2px solid white;
-      border-radius: 16px 16px 14px 14px;
-      background: repeating-linear-gradient(90deg, #edbdb5 0 6px, #fff2e9 6px 12px);
-      box-shadow: 0 6px 16px rgba(48, 37, 33, .14);
+      border-radius: 50% 50% 10px 10px / 24% 24% 10px 10px;
+      background: #fffaf5;
+      box-shadow: 0 8px 20px rgba(48, 37, 33, .18);
     }
-    .cupcake-frame::before {
+    .product-photo {
+      display: block;
+      width: 100%;
+      height: 260px;
+      border-radius: 50% 50% 8px 8px / 24% 24% 8px 8px;
+      object-fit: cover;
+    }
+    .cupcake-wrapper {
+      position: relative;
+      z-index: 0;
+      width: 100%;
+      margin-top: -10px;
+      padding: 25px 20px 24px;
+      isolation: isolate;
+    }
+    .cupcake-wrapper::before {
       content: "";
       position: absolute;
-      top: -7px;
-      right: 8px;
-      left: 8px;
-      height: 12px;
-      background: radial-gradient(circle at 6px 0, #fffaf5 5px, transparent 5.5px) 0 0 / 12px 12px repeat-x;
+      z-index: -1;
+      inset: 0;
+      background: repeating-linear-gradient(90deg, #edbdb5 0 7px, #fff2e9 7px 14px);
+      clip-path: polygon(0 0, 100% 0, 87% 100%, 13% 100%);
     }
-    .product-photo { display: block; width: 100%; height: 260px; border-radius: 8px; object-fit: cover; }
-    .product-card h3, .product-card > p:last-child { margin-inline: 20px; }
-    .product-card h3 { margin-bottom: 9px; }
+    .cupcake-copy {
+      max-width: 82%;
+      margin: 0 auto;
+      padding: 16px 14px;
+      border: 1px solid rgba(166, 78, 67, .16);
+      border-radius: 12px;
+      background: rgba(255, 250, 245, .96);
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(48, 37, 33, .08);
+    }
+    .cupcake-copy h3 { margin: 0 0 9px; }
+    .cupcake-copy p { margin: 0; color: var(--muted); }
     .note {
       padding: 18px 20px;
       border-left: 4px solid var(--rose);
@@ -227,6 +259,7 @@
       .hero { grid-template-columns: 1fr; gap: 30px; padding-block: 52px; }
       .hero-art { max-width: 520px; min-height: 360px; grid-template-rows: 210px 140px; }
       .product-photo { height: min(78vw, 360px); }
+      .cupcake-copy { max-width: 78%; }
       .quick-facts { grid-template-columns: 1fr; margin-bottom: 45px; }
       .fact { padding: 15px 4px; }
       .fact + .fact { border-left: 0; border-top: 1px solid rgba(255, 255, 255, .25); }
@@ -358,15 +391,21 @@
         <div class="grid-3">
           <article class="card product-card">
             <div class="cupcake-frame"><img class="product-photo" src="images/tort-unsplash.jpg" alt="Dekorowany tort z owocem i zimnymi ogniami" width="1000" height="1208" loading="lazy"></div>
-            <h3>Torty na wyjątkowe chwile</h3><p>Od subtelnej dekoracji po tort, który przyciąga spojrzenia. Smak, rozmiar i wykończenie dopasujemy do okazji.</p>
+            <div class="cupcake-wrapper"><div class="cupcake-copy">
+              <h3>Torty na wyjątkowe chwile</h3><p>Od subtelnej dekoracji po tort, który przyciąga spojrzenia. Smak, rozmiar i wykończenie dopasujemy do okazji.</p>
+            </div></div>
           </article>
           <article class="card product-card">
             <div class="cupcake-frame"><img class="product-photo" src="images/ciasta-unsplash.jpg" alt="Różnorodne ciasta i wypieki wyeksponowane w cukierni" width="1000" height="750" loading="lazy"></div>
-            <h3>Ciasta do dzielenia się</h3><p>Domowe ciasta i małe desery do kawy, na rodzinny stół albo słodki poczęstunek w pracy.</p>
+            <div class="cupcake-wrapper"><div class="cupcake-copy">
+              <h3>Ciasta do dzielenia się</h3><p>Domowe ciasta i małe desery do kawy, na rodzinny stół albo słodki poczęstunek w pracy.</p>
+            </div></div>
           </article>
           <article class="card product-card">
             <div class="cupcake-frame"><img class="product-photo" src="images/slodkosci-unsplash.jpg" alt="Zestaw ręcznie dekorowanych słodkości w witrynie cukierniczej" width="1000" height="750" loading="lazy"></div>
-            <h3>Słodkie stoły z charakterem</h3><p>Kolorowa kompozycja deserów dobrana do liczby gości, motywu przyjęcia i ustalonego budżetu.</p>
+            <div class="cupcake-wrapper"><div class="cupcake-copy">
+              <h3>Słodkie stoły z charakterem</h3><p>Kolorowa kompozycja deserów dobrana do liczby gości, motywu przyjęcia i ustalonego budżetu.</p>
+            </div></div>
           </article>
         </div>
         <div class="table-wrap" style="margin-top:20px">
