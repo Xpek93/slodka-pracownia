@@ -152,7 +152,25 @@
     .card p { margin: 0; color: var(--muted); }
     .card .icon { display: block; margin-bottom: 12px; font-size: 1.45rem; }
     .product-card { overflow: hidden; padding: 0 0 22px; }
-    .product-photo { display: block; width: 100%; height: 260px; object-fit: cover; }
+    .cupcake-frame {
+      position: relative;
+      margin: 14px 14px 0;
+      padding: 12px 12px 17px;
+      border: 2px solid white;
+      border-radius: 16px 16px 14px 14px;
+      background: repeating-linear-gradient(90deg, #edbdb5 0 6px, #fff2e9 6px 12px);
+      box-shadow: 0 6px 16px rgba(48, 37, 33, .14);
+    }
+    .cupcake-frame::before {
+      content: "";
+      position: absolute;
+      top: -7px;
+      right: 8px;
+      left: 8px;
+      height: 12px;
+      background: radial-gradient(circle at 6px 0, #fffaf5 5px, transparent 5.5px) 0 0 / 12px 12px repeat-x;
+    }
+    .product-photo { display: block; width: 100%; height: 260px; border-radius: 8px; object-fit: cover; }
     .product-card h3, .product-card > p:last-child { margin-inline: 20px; }
     .product-card h3 { margin-bottom: 9px; }
     .note {
@@ -339,15 +357,15 @@
         </div>
         <div class="grid-3">
           <article class="card product-card">
-            <img class="product-photo" src="images/tort-unsplash.jpg" alt="Dekorowany tort z owocem i zimnymi ogniami" width="1000" height="1208" loading="lazy">
+            <div class="cupcake-frame"><img class="product-photo" src="images/tort-unsplash.jpg" alt="Dekorowany tort z owocem i zimnymi ogniami" width="1000" height="1208" loading="lazy"></div>
             <h3>Torty na wyjątkowe chwile</h3><p>Od subtelnej dekoracji po tort, który przyciąga spojrzenia. Smak, rozmiar i wykończenie dopasujemy do okazji.</p>
           </article>
           <article class="card product-card">
-            <img class="product-photo" src="images/ciasta-unsplash.jpg" alt="Różnorodne ciasta i wypieki wyeksponowane w cukierni" width="1000" height="750" loading="lazy">
+            <div class="cupcake-frame"><img class="product-photo" src="images/ciasta-unsplash.jpg" alt="Różnorodne ciasta i wypieki wyeksponowane w cukierni" width="1000" height="750" loading="lazy"></div>
             <h3>Ciasta do dzielenia się</h3><p>Domowe ciasta i małe desery do kawy, na rodzinny stół albo słodki poczęstunek w pracy.</p>
           </article>
           <article class="card product-card">
-            <img class="product-photo" src="images/slodkosci-unsplash.jpg" alt="Zestaw ręcznie dekorowanych słodkości w witrynie cukierniczej" width="1000" height="750" loading="lazy">
+            <div class="cupcake-frame"><img class="product-photo" src="images/slodkosci-unsplash.jpg" alt="Zestaw ręcznie dekorowanych słodkości w witrynie cukierniczej" width="1000" height="750" loading="lazy"></div>
             <h3>Słodkie stoły z charakterem</h3><p>Kolorowa kompozycja deserów dobrana do liczby gości, motywu przyjęcia i ustalonego budżetu.</p>
           </article>
         </div>
