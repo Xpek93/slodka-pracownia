@@ -26,7 +26,7 @@
     body {
       margin: 0;
       color: var(--ink);
-      background: var(--paper);
+      background: transparent;
       font: 16px/1.65 var(--sans);
     }
     body::before {
@@ -35,7 +35,7 @@
       inset: 0;
       z-index: -2;
       background:
-        linear-gradient(rgba(255, 250, 245, .82), rgba(255, 250, 245, .92)),
+        linear-gradient(rgba(255, 250, 245, .38), rgba(255, 250, 245, .52)),
         url("images/cukiernia-wnetrze.jpg") center / cover no-repeat;
     }
     body::after {
