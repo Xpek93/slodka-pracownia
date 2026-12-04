@@ -154,51 +154,34 @@
     .product-card {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      overflow: visible;
+      align-items: stretch;
+      overflow: hidden;
       padding: 0;
       border: 0;
       background: transparent;
     }
-    .icecream-scoop {
+    .waffle-frame {
       position: relative;
-      z-index: 1;
-      width: min(100%, 280px);
-      aspect-ratio: 1;
-      padding: 9px;
-      border: 2px solid white;
-      border-radius: 50%;
-      background: #fff1e9;
-      box-shadow: 0 8px 20px rgba(48, 37, 33, .18);
+      padding: 13px;
+      border: 1px solid #bd874a;
+      border-radius: 18px;
+      background:
+        repeating-linear-gradient(0deg, transparent 0 25px, rgba(126, 76, 35, .22) 25px 29px),
+        repeating-linear-gradient(90deg, transparent 0 25px, rgba(126, 76, 35, .22) 25px 29px),
+        linear-gradient(135deg, #f8dfa3, #dfa85f);
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, .48), 0 8px 20px rgba(48, 37, 33, .16);
     }
     .product-photo {
       display: block;
       width: 100%;
-      height: 100%;
-      border-radius: 50%;
+      height: 260px;
+      border: 5px solid rgba(255, 250, 245, .94);
+      border-radius: 11px;
       object-fit: cover;
     }
-    .icecream-cone {
-      position: relative;
-      z-index: 0;
-      width: 100%;
-      margin-top: -12px;
-      padding: 28px 18px 78px;
-      isolation: isolate;
-    }
-    .icecream-cone::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      background:
-        repeating-linear-gradient(45deg, transparent 0 12px, rgba(145, 94, 48, .24) 12px 14px),
-        repeating-linear-gradient(-45deg, #f0d0a6 0 12px, #e3b77f 12px 24px);
-      clip-path: polygon(3% 0, 97% 0, 56% 100%, 44% 100%);
-    }
-    .icecream-copy {
-      max-width: 76%;
-      margin: 0 auto;
+    .waffle-description {
+      flex: 1;
+      margin-top: 12px;
       padding: 16px 14px;
       border: 1px solid rgba(145, 94, 48, .24);
       border-radius: 12px;
@@ -206,8 +189,8 @@
       text-align: center;
       box-shadow: 0 4px 12px rgba(48, 37, 33, .08);
     }
-    .icecream-copy h3 { margin: 0 0 9px; }
-    .icecream-copy p { margin: 0; color: var(--muted); }
+    .waffle-description h3 { margin: 0 0 9px; }
+    .waffle-description p { margin: 0; color: var(--muted); }
     .note {
       padding: 18px 20px;
       border-left: 4px solid var(--rose);
@@ -261,7 +244,7 @@
     @media (max-width: 760px) {
       .hero { grid-template-columns: 1fr; gap: 30px; padding-block: 52px; }
       .hero-art { max-width: 520px; min-height: 360px; grid-template-rows: 210px 140px; }
-      .icecream-copy { max-width: 82%; }
+      .product-photo { height: min(70vw, 380px); }
       .quick-facts { grid-template-columns: 1fr; margin-bottom: 45px; }
       .fact { padding: 15px 4px; }
       .fact + .fact { border-left: 0; border-top: 1px solid rgba(255, 255, 255, .25); }
@@ -392,22 +375,22 @@
         </div>
         <div class="grid-3">
           <article class="card product-card">
-            <div class="icecream-scoop"><img class="product-photo" src="images/tort-unsplash.jpg" alt="Dekorowany tort z owocem i zimnymi ogniami" width="1000" height="1208" loading="lazy"></div>
-            <div class="icecream-cone"><div class="icecream-copy">
+            <div class="waffle-frame"><img class="product-photo" src="images/tort-unsplash.jpg" alt="Dekorowany tort z owocem i zimnymi ogniami" width="1000" height="1208" loading="lazy"></div>
+            <div class="waffle-description">
               <h3>Torty na wyjątkowe chwile</h3><p>Od subtelnej dekoracji po tort, który przyciąga spojrzenia. Smak, rozmiar i wykończenie dopasujemy do okazji.</p>
-            </div></div>
+            </div>
           </article>
           <article class="card product-card">
-            <div class="icecream-scoop"><img class="product-photo" src="images/ciasta-unsplash.jpg" alt="Różnorodne ciasta i wypieki wyeksponowane w cukierni" width="1000" height="750" loading="lazy"></div>
-            <div class="icecream-cone"><div class="icecream-copy">
+            <div class="waffle-frame"><img class="product-photo" src="images/ciasta-unsplash.jpg" alt="Różnorodne ciasta i wypieki wyeksponowane w cukierni" width="1000" height="750" loading="lazy"></div>
+            <div class="waffle-description">
               <h3>Ciasta do dzielenia się</h3><p>Domowe ciasta i małe desery do kawy, na rodzinny stół albo słodki poczęstunek w pracy.</p>
-            </div></div>
+            </div>
           </article>
           <article class="card product-card">
-            <div class="icecream-scoop"><img class="product-photo" src="images/slodkosci-unsplash.jpg" alt="Zestaw ręcznie dekorowanych słodkości w witrynie cukierniczej" width="1000" height="750" loading="lazy"></div>
-            <div class="icecream-cone"><div class="icecream-copy">
+            <div class="waffle-frame"><img class="product-photo" src="images/slodkosci-unsplash.jpg" alt="Zestaw ręcznie dekorowanych słodkości w witrynie cukierniczej" width="1000" height="750" loading="lazy"></div>
+            <div class="waffle-description">
               <h3>Słodkie stoły z charakterem</h3><p>Kolorowa kompozycja deserów dobrana do liczby gości, motywu przyjęcia i ustalonego budżetu.</p>
-            </div></div>
+            </div>
           </article>
         </div>
         <div class="table-wrap" style="margin-top:20px">
