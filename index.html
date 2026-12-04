@@ -22,27 +22,15 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      background: url("images/cukiernia-wnetrze.jpg") center / cover fixed no-repeat;
+    }
     body {
       margin: 0;
       color: var(--ink);
       background: transparent;
       font: 16px/1.65 var(--sans);
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      background: url("images/cukiernia-wnetrze.jpg") center / cover no-repeat;
-    }
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background: transparent;
-      pointer-events: none;
     }
     a { color: inherit; }
     .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
