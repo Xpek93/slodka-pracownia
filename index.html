@@ -344,16 +344,56 @@
     .milestone time { color: var(--rose-dark); font-size: .8rem; font-weight: 800; }
     .milestone p { margin: 8px 0 0; color: var(--muted); font-size: .92rem; }
     .closing {
+      position: relative;
       display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 28px;
-      align-items: center;
-      padding: 32px;
-      border-radius: 12px;
-      background: var(--sage);
+      grid-template-columns: minmax(0, 1fr) 240px;
+      align-items: end;
+      padding: 20px 0;
+    }
+    .closing-tray {
+      position: relative;
+      z-index: 1;
+      grid-column: 1 / -1;
+      grid-row: 1;
+      margin-right: 110px;
+      padding: 30px 190px 30px 40px;
+      border: 12px solid transparent;
+      border-radius: 28px;
+      background:
+        linear-gradient(135deg, #fffdf8, #f3ead6 80%) padding-box,
+        linear-gradient(135deg, #e8ddc6, #bba985 24%, #fffdf6 48%, #b4a07a 78%, #f6eedf) border-box;
+      box-shadow: inset 0 2px 8px rgba(255, 255, 255, .92), 0 16px 30px rgba(48, 37, 33, .2);
+    }
+    .closing-tray::before,
+    .closing-tray::after {
+      position: absolute;
+      top: 50%;
+      width: 34px;
+      height: 48px;
+      border: 6px solid #c6b38d;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e9dec8, #fffdf6);
+      content: "";
+      transform: translateY(-50%);
+    }
+    .closing-tray::before { left: -28px; }
+    .closing-tray::after { right: -28px; }
+    .closing-tray > * { position: relative; z-index: 1; }
+    .closing-chef {
+      grid-column: 2;
+      grid-row: 1;
+      z-index: 0;
+      justify-self: end;
+      align-self: end;
+      width: 270px;
+      max-width: 100%;
+      height: auto;
+      margin: 0 0 -10px -100px;
+      pointer-events: none;
     }
     .closing h2 { margin: 0 0 8px; font-size: 2.5rem; }
     .closing p { margin: 0; color: #4c5a48; }
+    .closing .button { display: inline-block; margin-top: 18px; }
     footer {
       margin-bottom: 20px;
       padding: 18px 22px;
@@ -385,7 +425,12 @@
       .goal { grid-template-columns: 1fr; gap: 5px; }
       .timeline { grid-template-columns: repeat(2, 1fr); }
       .pastry-group { padding: 18px; }
-      .closing { grid-template-columns: 1fr; padding: 24px; }
+      .closing { display: flex; flex-direction: column; align-items: stretch; padding: 0; }
+      .closing-chef { order: 0; align-self: center; width: 170px; max-width: 48%; margin: 0 0 -22px; }
+      .closing-tray { order: 1; margin: 0; padding: 30px 24px; border-width: 8px; border-radius: 24px; text-align: center; }
+      .closing-tray::before, .closing-tray::after { width: 24px; height: 36px; border-width: 4px; }
+      .closing-tray::before { left: -20px; }
+      .closing-tray::after { right: -20px; }
       nav { gap: 10px 14px; }
     }
     @media (max-width: 460px) {
@@ -397,6 +442,8 @@
       .table-wrap { border-width: 6px; border-radius: 14px; }
       .milestone, .pastry-card { border-width: 6px; border-radius: 14px; padding: 12px 12px 34px; }
       .milestone::after, .pastry-card::after { right: 6px; bottom: 6px; left: 6px; }
+      .closing-tray { padding: 26px 18px; }
+      .closing h2 { font-size: 2rem; }
       th, td { padding: 11px 10px; font-size: .9rem; }
     }
     @media print {
@@ -669,11 +716,30 @@
 
       <section style="border-top:0;padding-top:10px">
         <div class="closing">
-          <div>
+          <svg class="closing-chef" viewBox="0 0 280 400" aria-hidden="true" focusable="false">
+            <path d="M87 148c-24 8-39 24-56 49l18 25c20-17 35-27 56-30l-5 188h80l-5-188c21 3 36 13 56 30l18-25c-17-25-32-41-56-49z" fill="#fffaf5" stroke="#70554a" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M99 161c-22 8-39 25-57 47l17 14c17-17 29-25 43-28m79-33c22 8 39 25 57 47l-17 14c-17-17-29-25-43-28" fill="none" stroke="#d7c7b5" stroke-width="3" stroke-linecap="round"/>
+            <path d="M111 126h58v32c-15 13-43 13-58 0z" fill="#edc19e" stroke="#70554a" stroke-width="3"/>
+            <path d="M104 146l36 23 36-23 16 17-17 31h-70l-17-31z" fill="#d97768" stroke="#8f463d" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M116 174h48l12 206h-72z" fill="#f8eee7" stroke="#70554a" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M130 186h20m-20 32h20m-20 32h20" stroke="#b99577" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="87" cy="216" r="13" fill="#edc19e" stroke="#70554a" stroke-width="3"/>
+            <circle cx="193" cy="216" r="13" fill="#edc19e" stroke="#70554a" stroke-width="3"/>
+            <circle cx="104" cy="94" r="9" fill="#edc19e" stroke="#70554a" stroke-width="3"/>
+            <circle cx="176" cy="94" r="9" fill="#edc19e" stroke="#70554a" stroke-width="3"/>
+            <circle cx="140" cy="94" r="37" fill="#f1c7a5" stroke="#70554a" stroke-width="3"/>
+            <path d="M107 82c3-20 18-31 34-31 17 0 31 11 34 31-10-7-18-11-34-11-15 0-24 4-34 11z" fill="#574239"/>
+            <circle cx="127" cy="96" r="2.8" fill="#302521"/>
+            <circle cx="153" cy="96" r="2.8" fill="#302521"/>
+            <path d="M129 111q11 10 22 0" fill="none" stroke="#8f463d" stroke-width="3" stroke-linecap="round"/>
+            <path d="M88 64c-14-14-5-36 14-37 5-19 31-21 39-4 9-17 34-15 39 4 19 1 28 23 14 37z" fill="#fffaf5" stroke="#70554a" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M91 64h98v17H91z" fill="#f6e1d5" stroke="#70554a" stroke-width="3" stroke-linejoin="round"/>
+          </svg>
+          <div class="closing-tray">
             <h2>Mój cel jest jasny.</h2>
             <p>Do końca 2027 roku prowadzę rozpoznawalną lokalną pracownię, która terminowo realizuje zamówienia na wyroby cukiernicze i rozwija się dzięki zadowolonym klientom.</p>
+            <a class="button" href="#pomysl">Wróć na początek</a>
           </div>
-          <a class="button" href="#pomysl">Wróć na początek</a>
         </div>
       </section>
     </div>
