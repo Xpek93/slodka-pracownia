@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Biznesplan pracowni cukierniczej realizującej torty, ciasta i słodkie stoły na zamówienie.">
+  <title>Słodka Pracownia — biznesplan</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #302521;
+      --muted: #71635d;
+      --paper: #fffaf5;
+      --rose: #d97768;
+      --rose-dark: #a64e43;
+      --peach: #f6e1d5;
+      --sage: #dce5d8;
+      --line: #eadbd1;
+      --white: #fff;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Aptos", "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 16px/1.65 var(--sans);
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; }
+    .brand span { color: var(--rose-dark); }
+    nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: .88rem; }
+    nav a { text-decoration: none; color: var(--muted); }
+    nav a:hover { color: var(--rose-dark); }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: 48px;
+      padding-block: 76px 70px;
+    }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--rose-dark);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { font-family: var(--serif); line-height: 1.15; }
+    h1 { max-width: 650px; margin: 0; font-size: clamp(2.7rem, 6vw, 5rem); letter-spacing: -.045em; }
+    h1 em { color: var(--rose-dark); font-weight: 400; }
+    .lead { max-width: 600px; margin: 22px 0 26px; color: var(--muted); font-size: 1.08rem; }
+    .button {
+      display: inline-block;
+      padding: 12px 19px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .button:hover { background: var(--rose-dark); }
+    .hero-art {
+      overflow: hidden;
+      border-radius: 48% 48% 12px 12px;
+      background: var(--peach);
+    }
+    .hero-photo { display: block; width: 100%; height: 440px; object-fit: cover; object-position: center 58%; }
+    .hero-caption { margin: 10px 0 0; color: var(--muted); font-size: .8rem; text-align: center; }
+    .hero-caption a, .photo-credit a { color: var(--rose-dark); }
+    .quick-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-bottom: 75px;
+      border-block: 1px solid var(--line);
+    }
+    .fact { padding: 22px 24px; }
+    .fact + .fact { border-left: 1px solid var(--line); }
+    .fact strong { display: block; font-family: var(--serif); font-size: 1.25rem; }
+    .fact span { color: var(--muted); font-size: .88rem; }
+    section { padding-block: 68px; border-top: 1px solid var(--line); }
+    .section-heading { max-width: 690px; margin-bottom: 32px; }
+    .section-heading h2 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 3rem); }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--white);
+    }
+    .card h3 { margin: 0 0 9px; font-size: 1.28rem; }
+    .card p { margin: 0; color: var(--muted); }
+    .card .icon { display: block; margin-bottom: 12px; font-size: 1.45rem; }
+    .product-card { overflow: hidden; padding: 0 0 22px; }
+    .product-photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .photo-credit { margin: 9px 18px 12px !important; color: var(--muted); font-size: .74rem; }
+    .product-card h3, .product-card > p:last-child { margin-inline: 20px; }
+    .product-card h3 { margin-bottom: 9px; }
+    .note {
+      padding: 18px 20px;
+      border-left: 4px solid var(--rose);
+      border-radius: 0 8px 8px 0;
+      background: #f8eee7;
+      color: #59463e;
+    }
+    .goal-list { display: grid; gap: 14px; }
+    .goal {
+      display: grid;
+      grid-template-columns: 145px 1fr;
+      gap: 20px;
+      align-items: start;
+      padding: 20px 22px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: white;
+    }
+    .goal time { color: var(--rose-dark); font-size: .83rem; font-weight: 800; }
+    .goal p { margin: 0; }
+    .goal strong { font-family: var(--serif); font-size: 1.12rem; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 9px; }
+    table { width: 100%; border-collapse: collapse; background: white; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { background: #f8eee7; font-size: .86rem; }
+    td:last-child, th:last-child { text-align: right; white-space: nowrap; }
+    tr:last-child td { border-bottom: 0; }
+    .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .milestone { padding: 18px; border-top: 3px solid var(--rose); background: white; }
+    .milestone time { color: var(--rose-dark); font-size: .8rem; font-weight: 800; }
+    .milestone p { margin: 8px 0 0; color: var(--muted); font-size: .92rem; }
+    .closing {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 28px;
+      align-items: center;
+      padding: 32px;
+      border-radius: 12px;
+      background: var(--sage);
+    }
+    .closing h2 { margin: 0 0 8px; font-size: 2rem; }
+    .closing p { margin: 0; color: #4c5a48; }
+    footer { padding-block: 28px; color: var(--muted); font-size: .82rem; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 30px; padding-block: 52px; }
+      .hero-art { max-width: 520px; }
+      .quick-facts { grid-template-columns: 1fr; margin-bottom: 45px; }
+      .fact { padding: 15px 4px; }
+      .fact + .fact { border-left: 0; border-top: 1px solid var(--line); }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .goal { grid-template-columns: 1fr; gap: 5px; }
+      .timeline { grid-template-columns: repeat(2, 1fr); }
+      .closing { grid-template-columns: 1fr; padding: 24px; }
+      nav { gap: 10px 14px; }
+    }
+    @media (max-width: 460px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .timeline { grid-template-columns: 1fr; }
+      th, td { padding: 11px 10px; font-size: .9rem; }
+    }
+    @media print {
+      body { background: white; font-size: 11pt; }
+      .wrap { width: 100%; }
+      nav, .button { display: none; }
+      .hero { padding-block: 25px; }
+      section { padding-block: 28px; break-inside: avoid; }
+      .card, .goal, .milestone, table { break-inside: avoid; }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <div class="brand">Słodka <span>Pracownia</span></div>
+    <nav aria-label="Nawigacja po biznesplanie">
+      <a href="#pomysl">Pomysł</a>
+      <a href="#cele">Cele</a>
+      <a href="#oferta">Oferta</a>
+      <a href="#finanse">Finanse</a>
+      <a href="#plan">Harmonogram</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero" style="border-top:0" id="pomysl">
+        <div>
+          <p class="eyebrow">Biznesplan · pracownia cukiernicza</p>
+          <h1>Ważne chwile<br>smakują <em>wyjątkowo.</em></h1>
+          <p class="lead">Pomysł na lokalną pracownię, która wykonuje torty, ciasta i słodkie stoły na indywidualne zamówienie — z dopracowanym smakiem, estetyką i terminową dostawą.</p>
+          <a class="button" href="#cele">Zobacz cele i plan działania</a>
+        </div>
+        <div>
+          <div class="hero-art">
+            <img class="hero-photo" src="images/tarty-unsplash.jpg" alt="Witryna cukierni z tartami owocowymi i eleganckimi deserami" width="1000" height="750">
+          </div>
+          <p class="hero-caption">Przykładowe inspiracje cukiernicze · zdjęcie: <a href="https://unsplash.com/photos/bakery-display-with-fruit-tarts-1WmlAiYgnoI" target="_blank" rel="noopener noreferrer">Ulysse Pointcheval / Unsplash</a></p>
+        </div>
+      </section>
+
+      <div class="quick-facts" aria-label="Podstawowe założenia biznesu">
+        <div class="fact"><strong>Na zamówienie</strong><span>Świeże wypieki przygotowywane według potrzeb klienta</span></div>
+        <div class="fact"><strong>Lokalnie i wygodnie</strong><span>Odbiór osobisty oraz dostawa w uzgodnionym obszarze</span></div>
+        <div class="fact"><strong>Mała pracownia, duża dbałość</strong><span>Jakość, personalizacja i jasne zasady zamawiania</span></div>
+      </div>
+
+      <section id="cele">
+        <div class="section-heading">
+          <p class="eyebrow">Kierunek i rezultaty</p>
+          <h2>Cele, które prowadzą do rozwoju</h2>
+          <p>Każdy cel opisuje konkretny rezultat i termin. Są zapisane w formie osiągnięcia — jako obraz biznesu, który krok po kroku powstaje.</p>
+        </div>
+        <div class="goal-list">
+          <article class="goal">
+            <time datetime="2027-01-31">DO 31 STYCZNIA 2027</time>
+            <p><strong>Mam gotową i sprawdzoną ofertę startową.</strong> Opracowałam 8 powtarzalnych produktów, karty receptur, kalkulację kosztu każdej porcji oraz cennik.</p>
+          </article>
+          <article class="goal">
+            <time datetime="2027-02-28">DO 28 LUTEGO 2027</time>
+            <p><strong>Przyjmuję i realizuję pierwsze 10 płatnych zamówień.</strong> Każde zamówienie ma potwierdzony termin, zakres, cenę i sposób odbioru.</p>
+          </article>
+          <article class="goal">
+            <time datetime="2027-04-30">DO 30 KWIETNIA 2027</time>
+            <p><strong>Zdobywam 25 opinii od klientów i prowadzę regularną sprzedaż.</strong> Publikuję co najmniej 3 materiały tygodniowo i odpowiadam na zapytania w ciągu jednego dnia roboczego.</p>
+          </article>
+          <article class="goal">
+            <time datetime="2027-06-30">DO 30 CZERWCA 2027</time>
+            <p><strong>Realizuję co najmniej 30 zamówień miesięcznie.</strong> Monitoruję koszty, jakość i terminowość; minimum 95% zamówień oddaję w uzgodnionym terminie.</p>
+          </article>
+          <article class="goal">
+            <time datetime="2027-11-30">DO 30 LISTOPADA 2027</time>
+            <p><strong>Osiągam miesięczny przychód 13&nbsp;500 zł i utrzymuję rentowność.</strong> Rozwijam sprzedaż sezonową, utrzymując dodatni wynik po kosztach operacyjnych.</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <p class="eyebrow">Uzasadnienie</p>
+          <h2>Pomysł na słodki biznes</h2>
+          <p>Pracownia odpowiada na potrzebę zamawiania dopasowanych, świeżych wypieków na rodzinne uroczystości i wydarzenia.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <span class="icon" aria-hidden="true">✦</span>
+            <h3>Misja</h3>
+            <p>Tworzę smaczne, estetyczne wypieki, które pomagają klientom świętować ważne chwile bez stresu związanego z przygotowaniami.</p>
+          </article>
+          <article class="card">
+            <span class="icon" aria-hidden="true">♡</span>
+            <h3>Wyróżnik</h3>
+            <p>Łączę personalizację z przejrzystą ofertą: klient zna cenę, skład, wielkość i termin przed potwierdzeniem zamówienia.</p>
+          </article>
+          <article class="card">
+            <span class="icon" aria-hidden="true">⌂</span>
+            <h3>Klienci</h3>
+            <p>Rodziny organizujące urodziny i święta, pary planujące przyjęcia oraz małe firmy zamawiające słodki poczęstunek.</p>
+          </article>
+          <article class="card">
+            <span class="icon" aria-hidden="true">◎</span>
+            <h3>Obszar działania</h3>
+            <p>Sprzedaż lokalna w promieniu ustalonym po rozpoznaniu rynku. Dostawa tylko tam, gdzie można zachować jakość i bezpieczeństwo produktu.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="oferta">
+        <div class="section-heading">
+          <p class="eyebrow">Co można zamówić</p>
+          <h2>Oferta na różne okazje</h2>
+          <p>Przykładowe ceny są orientacyjne i należy je dopasować do lokalnych kosztów, gramatury oraz stopnia personalizacji. Zdjęcia są ilustracyjne (Unsplash) i nie przedstawiają własnych realizacji pracowni.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card product-card">
+            <img class="product-photo" src="images/tort-unsplash.jpg" alt="Dekorowany tort z owocem i zimnymi ogniami" width="1000" height="1208" loading="lazy">
+            <p class="photo-credit">Zdjęcie: <a href="https://unsplash.com/photos/cake-with-lit-sparkling-stick-ys8qztLjJyg" target="_blank" rel="noopener noreferrer">Storiès / Unsplash</a></p>
+            <h3>Torty okolicznościowe</h3><p>Smaki klasyczne i sezonowe, personalizowany dekor oraz wycena zależna od wielkości i projektu.</p>
+          </article>
+          <article class="card product-card">
+            <img class="product-photo" src="images/ciasta-unsplash.jpg" alt="Różnorodne ciasta i wypieki wyeksponowane w cukierni" width="1000" height="750" loading="lazy">
+            <p class="photo-credit">Zdjęcie: <a href="https://unsplash.com/photos/bakery-pastries-and-crumb-cake-n49BjsFf5dI" target="_blank" rel="noopener noreferrer">Kirsten Drew / Unsplash</a></p>
+            <h3>Ciasta i monoporcje</h3><p>Wypieki na rodzinne spotkania, przyjęcia i zamówienia firmowe.</p>
+          </article>
+          <article class="card product-card">
+            <img class="product-photo" src="images/slodkosci-unsplash.jpg" alt="Zestaw ręcznie dekorowanych słodkości w witrynie cukierniczej" width="1000" height="750" loading="lazy">
+            <p class="photo-credit">Zdjęcie: <a href="https://unsplash.com/photos/variety-of-cupcakes-08EXImz-EYc" target="_blank" rel="noopener noreferrer">Kilyan Sockalingum / Unsplash</a></p>
+            <h3>Słodkie stoły</h3><p>Zestawy deserów dopasowane do liczby gości, motywu i budżetu wydarzenia.</p>
+          </article>
+        </div>
+        <div class="table-wrap" style="margin-top:20px">
+          <table>
+            <thead><tr><th>Produkt lub usługa</th><th>Przykładowa cena</th><th>Uwagi</th></tr></thead>
+            <tbody>
+              <tr><td>Tort dekorowany</td><td>od 180 zł</td><td>Wycena zależna od wielkości i dekoracji</td></tr>
+              <tr><td>Ciasto domowe</td><td>od 70 zł</td><td>Cena za blachę; zależna od receptury</td></tr>
+              <tr><td>Słodki stół</td><td>od 25 zł / osoba</td><td>Minimalna liczba gości do ustalenia</td></tr>
+              <tr><td>Dostawa lokalna</td><td>od 15 zł</td><td>Kwota zależna od odległości</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <p class="eyebrow">Jak zdobywać zamówienia</p>
+          <h2>Prosta i konsekwentna promocja</h2>
+        </div>
+        <div class="grid-3">
+          <article class="card"><h3>Pokazuję produkt</h3><p>Publikuję zdjęcia realizacji, krótkie filmy z dekorowania i sezonowe propozycje w mediach społecznościowych.</p></article>
+          <article class="card"><h3>Ułatwiam zamawianie</h3><p>Udostępniam formularz z datą, liczbą porcji, smakiem, alergiami i preferencjami dekoracji.</p></article>
+          <article class="card"><h3>Buduję polecenia</h3><p>Proszę klientów o opinię po odbiorze i nawiązuję kontakty z lokalnymi salami, fotografami oraz organizatorami imprez.</p></article>
+        </div>
+      </section>
+
+      <section id="finanse">
+        <div class="section-heading">
+          <p class="eyebrow">Plan finansowy</p>
+          <h2>Kontroluję koszty, rozwijam sprzedaż</h2>
+          <p>Poniższe wartości są przykładową kalkulacją do biznesplanu, a nie gwarancją wyniku. Przed startem należy zastąpić je własnymi ofertami, cenami i kosztami.</p>
+        </div>
+        <div class="grid-2">
+          <div>
+            <h3>Przykładowy budżet na start</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Wydatek</th><th>Kwota</th></tr></thead>
+                <tbody>
+                  <tr><td>Sprzęt i wyposażenie</td><td>8&nbsp;000 zł</td></tr>
+                  <tr><td>Surowce i opakowania</td><td>2&nbsp;000 zł</td></tr>
+                  <tr><td>Przygotowanie miejsca i oznakowanie</td><td>2&nbsp;000 zł</td></tr>
+                  <tr><td>Wymogi, szkolenia i konsultacje</td><td>1&nbsp;000 zł</td></tr>
+                  <tr><td>Zdjęcia i promocja na start</td><td>1&nbsp;000 zł</td></tr>
+                  <tr><td>Rezerwa finansowa</td><td>4&nbsp;000 zł</td></tr>
+                  <tr><td><strong>Łącznie</strong></td><td><strong>18&nbsp;000 zł</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3>Przykładowy miesiąc po rozwoju sprzedaży</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Pozycja</th><th>Kwota</th></tr></thead>
+                <tbody>
+                  <tr><td>45 zamówień × średnio 300 zł</td><td>13&nbsp;500 zł</td></tr>
+                  <tr><td>Składniki i opakowania (40%)</td><td>−5&nbsp;400 zł</td></tr>
+                  <tr><td>Koszty stałe (założenie)</td><td>−5&nbsp;500 zł</td></tr>
+                  <tr><td><strong>Wynik przed podatkiem</strong></td><td><strong>2&nbsp;600 zł</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="note" style="margin-top:20px"><strong>Próg rentowności w przykładzie:</strong> około 31 zamówień miesięcznie przy średnim zamówieniu 300 zł, kosztach zmiennych 40% i kosztach stałych 5&nbsp;500 zł. Kalkulacja nie uwzględnia m.in. podatku, składek, wynagrodzenia właścicielki ani kosztu finansowania — uwzględnij je w swojej wersji.</p>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <p class="eyebrow">Organizacja i odpowiedzialność</p>
+          <h2>Każde zamówienie pod kontrolą</h2>
+        </div>
+        <div class="grid-2">
+          <article class="card"><h3>Przebieg zamówienia</h3><p>Zapytanie klienta → potwierdzenie zakresu, ceny i terminu → zakup surowców → przygotowanie i kontrola jakości → bezpieczne zapakowanie → odbiór lub dostawa → prośba o opinię.</p></article>
+          <article class="card"><h3>Bezpieczeństwo i formalności</h3><p>Przed rozpoczęciem sprzedaży sprawdzam wymagania sanitarne dla wybranego miejsca i rodzaju działalności, zasady rejestracji zakładu, oznaczania alergenów, ewidencji oraz rozliczeń. Szczegóły potwierdzam we właściwym urzędzie i z księgową.</p></article>
+        </div>
+      </section>
+
+      <section id="plan">
+        <div class="section-heading">
+          <p class="eyebrow">Od pomysłu do zamówień</p>
+          <h2>Harmonogram pierwszego roku</h2>
+        </div>
+        <div class="timeline">
+          <article class="milestone"><time>GRUDZIEŃ 2026</time><p>Rozpoznaję lokalny rynek, wybieram grupę klientów i wstępnie sprawdzam wymagania formalne.</p></article>
+          <article class="milestone"><time>STYCZEŃ 2027</time><p>Dopracowuję receptury, testuję produkty, wyliczam ceny i przygotowuję zdjęcia oferty.</p></article>
+          <article class="milestone"><time>LUTY–KWIECIEŃ 2027</time><p>Uruchamiam sprzedaż, zbieram opinie i poprawiam ofertę na podstawie zamówień.</p></article>
+          <article class="milestone"><time>MAJ–LISTOPAD 2027</time><p>Rozwijam współpracę lokalną, sezonowe zestawy i powtarzalny system realizacji.</p></article>
+        </div>
+      </section>
+
+      <section style="border-top:0;padding-top:10px">
+        <div class="closing">
+          <div>
+            <h2>Mój cel jest jasny.</h2>
+            <p>Do końca 2027 roku prowadzę rozpoznawalną lokalną pracownię, która terminowo realizuje zamówienia na wyroby cukiernicze i rozwija się dzięki zadowolonym klientom.</p>
+          </div>
+          <a class="button" href="#pomysl">Wróć na początek</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>Biznesplan przykładowy — przed wykorzystaniem uzupełnij go o nazwę firmy, lokalizację, własne koszty, ceny i wymagania dla planowanego miejsca produkcji. Ostatnia aktualizacja: listopad 2026.</p>
+  </footer>
+</body>
+</html>
