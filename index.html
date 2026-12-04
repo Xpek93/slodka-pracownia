@@ -276,9 +276,28 @@
     tbody tr:nth-child(even) td { background: #fff3e7; }
     td:last-child, th:last-child { text-align: right; white-space: nowrap; }
     tr:last-child td { border-bottom: 0; }
+    .timeline-frame {
+      position: relative;
+      padding: 18px;
+      border: 1px solid rgba(169, 104, 57, .35);
+      border-radius: 22px;
+      background: rgba(255, 250, 245, .38);
+    }
+    .timeline-cupcake {
+      position: absolute;
+      z-index: 2;
+      width: 26px;
+      height: 26px;
+    }
+    .timeline-cupcake svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 2px 2px rgba(48, 37, 33, .25)); }
+    .timeline-cupcake--top-left { top: 3px; left: 3px; }
+    .timeline-cupcake--top-right { top: 3px; right: 3px; }
+    .timeline-cupcake--bottom-left { bottom: 3px; left: 3px; }
+    .timeline-cupcake--bottom-right { right: 3px; bottom: 3px; }
     .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .milestone {
-      padding: 14px;
+      position: relative;
+      padding: 14px 14px 36px;
       border: 8px solid transparent;
       border-radius: 17px;
       background:
@@ -286,6 +305,16 @@
         var(--pastry-weave) border-box,
         var(--pastry-braid) border-box;
       box-shadow: 0 8px 20px rgba(48, 37, 33, .14);
+    }
+    .milestone::after {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      left: 8px;
+      height: 16px;
+      border-radius: 0 0 5px 5px;
+      background: linear-gradient(to bottom, #fff1df 0 4px, #d88b73 4px 7px, #f4dfc6 7px 12px, #b97855 12px 16px);
+      content: "";
     }
     .milestone time { color: var(--rose-dark); font-size: .8rem; font-weight: 800; }
     .milestone p { margin: 8px 0 0; color: var(--muted); font-size: .92rem; }
@@ -330,6 +359,7 @@
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .goal { grid-template-columns: 1fr; gap: 5px; }
       .timeline { grid-template-columns: repeat(2, 1fr); }
+      .timeline-frame { padding: 18px; }
       .closing { grid-template-columns: 1fr; padding: 24px; }
       nav { gap: 10px 14px; }
     }
@@ -337,9 +367,11 @@
       .wrap { width: min(100% - 28px, 1120px); }
       .topbar { align-items: flex-start; flex-direction: column; }
       .timeline { grid-template-columns: 1fr; }
+      .timeline-frame { padding: 18px 14px; }
       .section-heading { border-width: 6px; padding: 16px 18px; }
       .table-wrap { border-width: 6px; border-radius: 14px; }
-      .milestone { border-width: 6px; border-radius: 14px; padding: 12px; }
+      .milestone { border-width: 6px; border-radius: 14px; padding: 12px 12px 34px; }
+      .milestone::after { right: 6px; bottom: 6px; left: 6px; }
       th, td { padding: 11px 10px; font-size: .9rem; }
     }
     @media print {
@@ -552,11 +584,17 @@
           <p class="eyebrow">Od pomysłu do zamówień</p>
           <h2>Harmonogram pierwszego roku</h2>
         </div>
-        <div class="timeline">
-          <article class="milestone"><time>GRUDZIEŃ 2026</time><p>Rozpoznaję lokalny rynek, wybieram grupę klientów i wstępnie sprawdzam wymagania formalne.</p></article>
-          <article class="milestone"><time>STYCZEŃ 2027</time><p>Dopracowuję receptury, testuję produkty, wyliczam ceny i przygotowuję zdjęcia oferty.</p></article>
-          <article class="milestone"><time>LUTY–KWIECIEŃ 2027</time><p>Uruchamiam sprzedaż, zbieram opinie i poprawiam ofertę na podstawie zamówień.</p></article>
-          <article class="milestone"><time>MAJ–LISTOPAD 2027</time><p>Rozwijam współpracę lokalną, sezonowe zestawy i powtarzalny system realizacji.</p></article>
+        <div class="timeline-frame">
+          <span class="timeline-cupcake timeline-cupcake--top-left" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="5.5" r="2.8" fill="#d97768" stroke="#8f463d" stroke-width="1.2"/><path d="M9 17c-2.4-.2-3-3.1-.7-4.4-.5-2.6 3.1-4 4.7-2.2 1.2-2.8 5.2-2.5 6.1.3 2.6-.6 4.7 2.2 3.2 4.5 1.2 2.1-.4 3.9-2.1 3.8H10.4c-1.2 0-2.1-.8-1.4-2z" fill="#f4b4bf" stroke="#8f463d" stroke-width="1.4"/><path d="M9.5 18h13l-2.2 9h-8.6z" fill="#d99754" stroke="#8f463d" stroke-width="1.4" stroke-linejoin="round"/><path d="m12 19.5.8 5m3-5.5v5.5m3.3-5.5-.8 5" fill="none" stroke="#fff1d2" stroke-width="1.2"/></svg></span>
+          <span class="timeline-cupcake timeline-cupcake--top-right" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="5.5" r="2.8" fill="#d97768" stroke="#8f463d" stroke-width="1.2"/><path d="M9 17c-2.4-.2-3-3.1-.7-4.4-.5-2.6 3.1-4 4.7-2.2 1.2-2.8 5.2-2.5 6.1.3 2.6-.6 4.7 2.2 3.2 4.5 1.2 2.1-.4 3.9-2.1 3.8H10.4c-1.2 0-2.1-.8-1.4-2z" fill="#f4b4bf" stroke="#8f463d" stroke-width="1.4"/><path d="M9.5 18h13l-2.2 9h-8.6z" fill="#d99754" stroke="#8f463d" stroke-width="1.4" stroke-linejoin="round"/><path d="m12 19.5.8 5m3-5.5v5.5m3.3-5.5-.8 5" fill="none" stroke="#fff1d2" stroke-width="1.2"/></svg></span>
+          <span class="timeline-cupcake timeline-cupcake--bottom-left" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="5.5" r="2.8" fill="#d97768" stroke="#8f463d" stroke-width="1.2"/><path d="M9 17c-2.4-.2-3-3.1-.7-4.4-.5-2.6 3.1-4 4.7-2.2 1.2-2.8 5.2-2.5 6.1.3 2.6-.6 4.7 2.2 3.2 4.5 1.2 2.1-.4 3.9-2.1 3.8H10.4c-1.2 0-2.1-.8-1.4-2z" fill="#f4b4bf" stroke="#8f463d" stroke-width="1.4"/><path d="M9.5 18h13l-2.2 9h-8.6z" fill="#d99754" stroke="#8f463d" stroke-width="1.4" stroke-linejoin="round"/><path d="m12 19.5.8 5m3-5.5v5.5m3.3-5.5-.8 5" fill="none" stroke="#fff1d2" stroke-width="1.2"/></svg></span>
+          <span class="timeline-cupcake timeline-cupcake--bottom-right" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="5.5" r="2.8" fill="#d97768" stroke="#8f463d" stroke-width="1.2"/><path d="M9 17c-2.4-.2-3-3.1-.7-4.4-.5-2.6 3.1-4 4.7-2.2 1.2-2.8 5.2-2.5 6.1.3 2.6-.6 4.7 2.2 3.2 4.5 1.2 2.1-.4 3.9-2.1 3.8H10.4c-1.2 0-2.1-.8-1.4-2z" fill="#f4b4bf" stroke="#8f463d" stroke-width="1.4"/><path d="M9.5 18h13l-2.2 9h-8.6z" fill="#d99754" stroke="#8f463d" stroke-width="1.4" stroke-linejoin="round"/><path d="m12 19.5.8 5m3-5.5v5.5m3.3-5.5-.8 5" fill="none" stroke="#fff1d2" stroke-width="1.2"/></svg></span>
+          <div class="timeline">
+            <article class="milestone"><time>GRUDZIEŃ 2026</time><p>Rozpoznaję lokalny rynek, wybieram grupę klientów i wstępnie sprawdzam wymagania formalne.</p></article>
+            <article class="milestone"><time>STYCZEŃ 2027</time><p>Dopracowuję receptury, testuję produkty, wyliczam ceny i przygotowuję zdjęcia oferty.</p></article>
+            <article class="milestone"><time>LUTY–KWIECIEŃ 2027</time><p>Uruchamiam sprzedaż, zbieram opinie i poprawiam ofertę na podstawie zamówień.</p></article>
+            <article class="milestone"><time>MAJ–LISTOPAD 2027</time><p>Rozwijam współpracę lokalną, sezonowe zestawy i powtarzalny system realizacji.</p></article>
+          </div>
         </div>
       </section>
 
