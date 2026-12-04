@@ -32,6 +32,7 @@
     }
 
     * { box-sizing: border-box; }
+    .svg-definitions { position: absolute; width: 0; height: 0; overflow: hidden; }
     html {
       overflow-x: hidden;
       scroll-behavior: smooth;
@@ -260,6 +261,29 @@
     .goal time { color: var(--rose-dark); font-size: .83rem; font-weight: 800; }
     .goal p { margin: 0; }
     .goal strong { font-family: var(--serif); font-size: 1.4rem; }
+    .pastry-card {
+      position: relative;
+      overflow: visible;
+      padding: 14px 14px 36px;
+      border: 8px solid transparent;
+      border-radius: 17px;
+      background:
+        linear-gradient(var(--paper), var(--paper)) padding-box,
+        var(--pastry-weave) border-box,
+        var(--pastry-braid) border-box;
+      box-shadow: 0 8px 20px rgba(48, 37, 33, .14);
+    }
+    .pastry-card::after {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      left: 8px;
+      height: 16px;
+      border-radius: 0 0 5px 5px;
+      background: linear-gradient(to bottom, #fff1df 0 4px, #d88b73 4px 7px, #f4dfc6 7px 12px, #b97855 12px 16px);
+      content: "";
+    }
+    .pastry-card > * { position: relative; z-index: 1; }
     .table-wrap {
       overflow-x: auto;
       border: 8px solid transparent;
@@ -276,24 +300,24 @@
     tbody tr:nth-child(even) td { background: #fff3e7; }
     td:last-child, th:last-child { text-align: right; white-space: nowrap; }
     tr:last-child td { border-bottom: 0; }
-    .timeline-frame {
+    .pastry-group {
       position: relative;
       padding: 18px;
       border: 1px solid rgba(169, 104, 57, .35);
       border-radius: 22px;
       background: rgba(255, 250, 245, .38);
     }
-    .timeline-cupcake {
+    .pastry-cupcake {
       position: absolute;
       z-index: 2;
       width: 26px;
       height: 26px;
     }
-    .timeline-cupcake svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 2px 2px rgba(48, 37, 33, .25)); }
-    .timeline-cupcake--top-left { top: 3px; left: 3px; }
-    .timeline-cupcake--top-right { top: 3px; right: 3px; }
-    .timeline-cupcake--bottom-left { bottom: 3px; left: 3px; }
-    .timeline-cupcake--bottom-right { right: 3px; bottom: 3px; }
+    .pastry-cupcake svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 2px 2px rgba(48, 37, 33, .25)); }
+    .pastry-cupcake--top-left { top: 3px; left: 3px; }
+    .pastry-cupcake--top-right { top: 3px; right: 3px; }
+    .pastry-cupcake--bottom-left { bottom: 3px; left: 3px; }
+    .pastry-cupcake--bottom-right { right: 3px; bottom: 3px; }
     .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .milestone {
       position: relative;
@@ -359,7 +383,7 @@
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .goal { grid-template-columns: 1fr; gap: 5px; }
       .timeline { grid-template-columns: repeat(2, 1fr); }
-      .timeline-frame { padding: 18px; }
+      .pastry-group { padding: 18px; }
       .closing { grid-template-columns: 1fr; padding: 24px; }
       nav { gap: 10px 14px; }
     }
@@ -367,11 +391,11 @@
       .wrap { width: min(100% - 28px, 1120px); }
       .topbar { align-items: flex-start; flex-direction: column; }
       .timeline { grid-template-columns: 1fr; }
-      .timeline-frame { padding: 18px 14px; }
+      .pastry-group { padding: 18px 14px; }
       .section-heading { border-width: 6px; padding: 16px 18px; }
       .table-wrap { border-width: 6px; border-radius: 14px; }
-      .milestone { border-width: 6px; border-radius: 14px; padding: 12px 12px 34px; }
-      .milestone::after { right: 6px; bottom: 6px; left: 6px; }
+      .milestone, .pastry-card { border-width: 6px; border-radius: 14px; padding: 12px 12px 34px; }
+      .milestone::after, .pastry-card::after { right: 6px; bottom: 6px; left: 6px; }
       th, td { padding: 11px 10px; font-size: .9rem; }
     }
     @media print {
@@ -386,6 +410,14 @@
   </style>
 </head>
 <body>
+  <svg class="svg-definitions" aria-hidden="true" focusable="false">
+    <symbol id="pastry-cupcake-icon" viewBox="0 0 32 32">
+      <circle cx="16" cy="5.5" r="2.8" fill="#d97768" stroke="#8f463d" stroke-width="1.2"/>
+      <path d="M9 17c-2.4-.2-3-3.1-.7-4.4-.5-2.6 3.1-4 4.7-2.2 1.2-2.8 5.2-2.5 6.1.3 2.6-.6 4.7 2.2 3.2 4.5 1.2 2.1-.4 3.9-2.1 3.8H10.4c-1.2 0-2.1-.8-1.4-2z" fill="#f4b4bf" stroke="#8f463d" stroke-width="1.4"/>
+      <path d="M9.5 18h13l-2.2 9h-8.6z" fill="#d99754" stroke="#8f463d" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="m12 19.5.8 5m3-5.5v5.5m3.3-5.5-.8 5" fill="none" stroke="#fff1d2" stroke-width="1.2"/>
+    </symbol>
+  </svg>
   <header class="wrap topbar">
     <div class="brand">Słodka <span>Pracownia</span></div>
     <nav aria-label="Nawigacja po biznesplanie">
@@ -421,27 +453,33 @@
           <h2>Cele, które prowadzą do rozwoju</h2>
           <p>Każdy cel opisuje konkretny rezultat i termin. Są zapisane w formie osiągnięcia — jako obraz biznesu, który krok po kroku powstaje.</p>
         </div>
-        <div class="goal-list">
-          <article class="goal">
+        <div class="pastry-group">
+          <span class="pastry-cupcake pastry-cupcake--top-left" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#pastry-cupcake-icon"/></svg></span>
+          <span class="pastry-cupcake pastry-cupcake--top-right" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#pastry-cupcake-icon"/></svg></span>
+          <span class="pastry-cupcake pastry-cupcake--bottom-left" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#pastry-cupcake-icon"/></svg></span>
+          <span class="pastry-cupcake pastry-cupcake--bottom-right" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#pastry-cupcake-icon"/></svg></span>
+          <div class="goal-list">
+          <article class="goal pastry-card">
             <time datetime="2027-01-31">DO 31 STYCZNIA 2027</time>
             <p><strong>Mam gotową i sprawdzoną ofertę startową.</strong> Opracowałam 8 powtarzalnych produktów, karty receptur, kalkulację kosztu każdej porcji oraz cennik.</p>
           </article>
-          <article class="goal">
+          <article class="goal pastry-card">
             <time datetime="2027-02-28">DO 28 LUTEGO 2027</time>
             <p><strong>Przyjmuję i realizuję pierwsze 10 płatnych zamówień.</strong> Każde zamówienie ma potwierdzony termin, zakres, cenę i sposób odbioru.</p>
           </article>
-          <article class="goal">
+          <article class="goal pastry-card">
             <time datetime="2027-04-30">DO 30 KWIETNIA 2027</time>
             <p><strong>Zdobywam 25 opinii od klientów i prowadzę regularną sprzedaż.</strong> Publikuję co najmniej 3 materiały tygodniowo i odpowiadam na zapytania w ciągu jednego dnia roboczego.</p>
           </article>
-          <article class="goal">
+          <article class="goal pastry-card">
             <time datetime="2027-06-30">DO 30 CZERWCA 2027</time>
             <p><strong>Realizuję co najmniej 30 zamówień miesięcznie.</strong> Monitoruję koszty, jakość i terminowość; minimum 95% zamówień oddaję w uzgodnionym terminie.</p>
           </article>
-          <article class="goal">
+          <article class="goal pastry-card">
             <time datetime="2027-11-30">DO 30 LISTOPADA 2027</time>
             <p><strong>Osiągam miesięczny przychód 13&nbsp;500 zł i utrzymuję rentowność.</strong> Rozwijam sprzedaż sezonową, utrzymując dodatni wynik po kosztach operacyjnych.</p>
           </article>
+          </div>
         </div>
       </section>
 
@@ -451,27 +489,33 @@
           <h2>Słodkości z myślą o ważnych chwilach</h2>
           <p>Wierzymy, że deser jest czymś więcej niż ostatnim punktem menu — może stać się piękną częścią wspólnego świętowania.</p>
         </div>
-        <div class="grid-2">
-          <article class="card">
+        <div class="pastry-group">
+          <span class="pastry-cupcake pastry-cupcake--top-left" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#pastry-cupcake-icon"/></svg></span>
+          <span class="pastry-cupcake pastry-cupcake--top-right" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#pastry-cupcake-icon"/></svg></span>
+          <span class="pastry-cupcake pastry-cupcake--bottom-left" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#pastry-cupcake-icon"/></svg></span>
+          <span class="pastry-cupcake pastry-cupcake--bottom-right" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#pastry-cupcake-icon"/></svg></span>
+          <div class="grid-2">
+          <article class="card pastry-card">
             <span class="icon" aria-hidden="true">✦</span>
             <h3>Misja</h3>
             <p>Tworzę wypieki, które łączą przyjemność smaku z oprawą dopasowaną do okazji — od rodzinnego spotkania po ważne przyjęcie.</p>
           </article>
-          <article class="card">
+          <article class="card pastry-card">
             <span class="icon" aria-hidden="true">♡</span>
             <h3>Wyróżnik</h3>
             <p>Najpierw ustalamy smak, wielkość, dekorację i termin. Przed potwierdzeniem znasz zakres zamówienia oraz jego cenę.</p>
           </article>
-          <article class="card">
+          <article class="card pastry-card">
             <span class="icon" aria-hidden="true">⌂</span>
             <h3>Klienci</h3>
             <p>Dla rodzin, które świętują razem, par planujących przyjęcie i firm chcących podać gościom coś wyjątkowego.</p>
           </article>
-          <article class="card">
+          <article class="card pastry-card">
             <span class="icon" aria-hidden="true">◎</span>
             <h3>Obszar działania</h3>
             <p>Działamy lokalnie. Odbiór lub dostawę ustalamy tak, by wypieki dotarły do Ciebie w odpowiednim stanie.</p>
           </article>
+          </div>
         </div>
       </section>
 
@@ -481,25 +525,31 @@
           <h2>Oferta na różne okazje</h2>
           <p>Każdy wypiek ma swój charakter. Wybierz inspirację, a szczegóły smaku, wielkości i dekoracji ustalimy wspólnie. Ceny poniżej są przykładowe; zdjęcia mają charakter ilustracyjny.</p>
         </div>
-        <div class="grid-3">
-          <article class="card product-card">
+        <div class="pastry-group">
+          <span class="pastry-cupcake pastry-cupcake--top-left" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#pastry-cupcake-icon"/></svg></span>
+          <span class="pastry-cupcake pastry-cupcake--top-right" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#pastry-cupcake-icon"/></svg></span>
+          <span class="pastry-cupcake pastry-cupcake--bottom-left" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#pastry-cupcake-icon"/></svg></span>
+          <span class="pastry-cupcake pastry-cupcake--bottom-right" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#pastry-cupcake-icon"/></svg></span>
+          <div class="grid-3">
+          <article class="card product-card pastry-card">
             <div class="waffle-frame"><img class="product-photo" src="images/tort-unsplash.jpg" alt="Dekorowany tort z owocem i zimnymi ogniami" width="1000" height="1208" loading="lazy"></div>
             <div class="waffle-description">
               <h3>Torty na wyjątkowe chwile</h3><p>Od subtelnej dekoracji po tort, który przyciąga spojrzenia. Smak, rozmiar i wykończenie dopasujemy do okazji.</p>
             </div>
           </article>
-          <article class="card product-card">
+          <article class="card product-card pastry-card">
             <div class="waffle-frame"><img class="product-photo" src="images/ciasta-unsplash.jpg" alt="Różnorodne ciasta i wypieki wyeksponowane w cukierni" width="1000" height="750" loading="lazy"></div>
             <div class="waffle-description">
               <h3>Ciasta do dzielenia się</h3><p>Domowe ciasta i małe desery do kawy, na rodzinny stół albo słodki poczęstunek w pracy.</p>
             </div>
           </article>
-          <article class="card product-card">
+          <article class="card product-card pastry-card">
             <div class="waffle-frame"><img class="product-photo" src="images/slodkosci-unsplash.jpg" alt="Zestaw ręcznie dekorowanych słodkości w witrynie cukierniczej" width="1000" height="750" loading="lazy"></div>
             <div class="waffle-description">
               <h3>Słodkie stoły z charakterem</h3><p>Kolorowa kompozycja deserów dobrana do liczby gości, motywu przyjęcia i ustalonego budżetu.</p>
             </div>
           </article>
+          </div>
         </div>
         <div class="table-wrap" style="margin-top:20px">
           <table>
@@ -519,10 +569,16 @@
           <p class="eyebrow">Zajrzyj do pracowni</p>
           <h2>Od pierwszego pomysłu do ostatniego detalu</h2>
         </div>
-        <div class="grid-3">
-          <article class="card"><h3>Wybieramy smak</h3><p>Rozmawiamy o okazji, liczbie gości i tym, jakie smaki lubisz. Na tej podstawie dobieramy wypiek i jego wielkość.</p></article>
-          <article class="card"><h3>Dopracowujemy oprawę</h3><p>Ustalamy dekorację, kolory, termin oraz sposób odbioru. Każdy szczegół potwierdzamy przed przyjęciem zamówienia.</p></article>
-          <article class="card"><h3>Przygotowujemy do odbioru</h3><p>Wypiek jest starannie pakowany, a Ty otrzymujesz jasną informację, kiedy i gdzie go odebrać.</p></article>
+        <div class="pastry-group">
+          <span class="pastry-cupcake pastry-cupcake--top-left" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#pastry-cupcake-icon"/></svg></span>
+          <span class="pastry-cupcake pastry-cupcake--top-right" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#pastry-cupcake-icon"/></svg></span>
+          <span class="pastry-cupcake pastry-cupcake--bottom-left" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#pastry-cupcake-icon"/></svg></span>
+          <span class="pastry-cupcake pastry-cupcake--bottom-right" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#pastry-cupcake-icon"/></svg></span>
+          <div class="grid-3">
+          <article class="card pastry-card"><h3>Wybieramy smak</h3><p>Rozmawiamy o okazji, liczbie gości i tym, jakie smaki lubisz. Na tej podstawie dobieramy wypiek i jego wielkość.</p></article>
+          <article class="card pastry-card"><h3>Dopracowujemy oprawę</h3><p>Ustalamy dekorację, kolory, termin oraz sposób odbioru. Każdy szczegół potwierdzamy przed przyjęciem zamówienia.</p></article>
+          <article class="card pastry-card"><h3>Przygotowujemy do odbioru</h3><p>Wypiek jest starannie pakowany, a Ty otrzymujesz jasną informację, kiedy i gdzie go odebrać.</p></article>
+          </div>
         </div>
       </section>
 
@@ -584,11 +640,11 @@
           <p class="eyebrow">Od pomysłu do zamówień</p>
           <h2>Harmonogram pierwszego roku</h2>
         </div>
-        <div class="timeline-frame">
-          <span class="timeline-cupcake timeline-cupcake--top-left" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="5.5" r="2.8" fill="#d97768" stroke="#8f463d" stroke-width="1.2"/><path d="M9 17c-2.4-.2-3-3.1-.7-4.4-.5-2.6 3.1-4 4.7-2.2 1.2-2.8 5.2-2.5 6.1.3 2.6-.6 4.7 2.2 3.2 4.5 1.2 2.1-.4 3.9-2.1 3.8H10.4c-1.2 0-2.1-.8-1.4-2z" fill="#f4b4bf" stroke="#8f463d" stroke-width="1.4"/><path d="M9.5 18h13l-2.2 9h-8.6z" fill="#d99754" stroke="#8f463d" stroke-width="1.4" stroke-linejoin="round"/><path d="m12 19.5.8 5m3-5.5v5.5m3.3-5.5-.8 5" fill="none" stroke="#fff1d2" stroke-width="1.2"/></svg></span>
-          <span class="timeline-cupcake timeline-cupcake--top-right" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="5.5" r="2.8" fill="#d97768" stroke="#8f463d" stroke-width="1.2"/><path d="M9 17c-2.4-.2-3-3.1-.7-4.4-.5-2.6 3.1-4 4.7-2.2 1.2-2.8 5.2-2.5 6.1.3 2.6-.6 4.7 2.2 3.2 4.5 1.2 2.1-.4 3.9-2.1 3.8H10.4c-1.2 0-2.1-.8-1.4-2z" fill="#f4b4bf" stroke="#8f463d" stroke-width="1.4"/><path d="M9.5 18h13l-2.2 9h-8.6z" fill="#d99754" stroke="#8f463d" stroke-width="1.4" stroke-linejoin="round"/><path d="m12 19.5.8 5m3-5.5v5.5m3.3-5.5-.8 5" fill="none" stroke="#fff1d2" stroke-width="1.2"/></svg></span>
-          <span class="timeline-cupcake timeline-cupcake--bottom-left" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="5.5" r="2.8" fill="#d97768" stroke="#8f463d" stroke-width="1.2"/><path d="M9 17c-2.4-.2-3-3.1-.7-4.4-.5-2.6 3.1-4 4.7-2.2 1.2-2.8 5.2-2.5 6.1.3 2.6-.6 4.7 2.2 3.2 4.5 1.2 2.1-.4 3.9-2.1 3.8H10.4c-1.2 0-2.1-.8-1.4-2z" fill="#f4b4bf" stroke="#8f463d" stroke-width="1.4"/><path d="M9.5 18h13l-2.2 9h-8.6z" fill="#d99754" stroke="#8f463d" stroke-width="1.4" stroke-linejoin="round"/><path d="m12 19.5.8 5m3-5.5v5.5m3.3-5.5-.8 5" fill="none" stroke="#fff1d2" stroke-width="1.2"/></svg></span>
-          <span class="timeline-cupcake timeline-cupcake--bottom-right" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="5.5" r="2.8" fill="#d97768" stroke="#8f463d" stroke-width="1.2"/><path d="M9 17c-2.4-.2-3-3.1-.7-4.4-.5-2.6 3.1-4 4.7-2.2 1.2-2.8 5.2-2.5 6.1.3 2.6-.6 4.7 2.2 3.2 4.5 1.2 2.1-.4 3.9-2.1 3.8H10.4c-1.2 0-2.1-.8-1.4-2z" fill="#f4b4bf" stroke="#8f463d" stroke-width="1.4"/><path d="M9.5 18h13l-2.2 9h-8.6z" fill="#d99754" stroke="#8f463d" stroke-width="1.4" stroke-linejoin="round"/><path d="m12 19.5.8 5m3-5.5v5.5m3.3-5.5-.8 5" fill="none" stroke="#fff1d2" stroke-width="1.2"/></svg></span>
+        <div class="pastry-group">
+          <span class="pastry-cupcake pastry-cupcake--top-left" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#pastry-cupcake-icon"/></svg></span>
+          <span class="pastry-cupcake pastry-cupcake--top-right" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#pastry-cupcake-icon"/></svg></span>
+          <span class="pastry-cupcake pastry-cupcake--bottom-left" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#pastry-cupcake-icon"/></svg></span>
+          <span class="pastry-cupcake pastry-cupcake--bottom-right" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#pastry-cupcake-icon"/></svg></span>
           <div class="timeline">
             <article class="milestone"><time>GRUDZIEŃ 2026</time><p>Rozpoznaję lokalny rynek, wybieram grupę klientów i wstępnie sprawdzam wymagania formalne.</p></article>
             <article class="milestone"><time>STYCZEŃ 2027</time><p>Dopracowuję receptury, testuję produkty, wyliczam ceny i przygotowuję zdjęcia oferty.</p></article>
